@@ -1,0 +1,1620 @@
+{
+  "rootFolder": "/home/divesh/Desktop/bugfixes/div7321/mx-chain-vm-v1_2-go",
+  "analyzedAt": "2026-05-15T10:30:49.472Z",
+  "rootStructure": [
+    {
+      "name": ".github",
+      "type": "dir"
+    },
+    {
+      "name": ".gitignore",
+      "type": "file",
+      "size": 554,
+      "lines": 39
+    },
+    {
+      "name": "LICENSE",
+      "type": "file",
+      "size": 35149,
+      "lines": 675
+    },
+    {
+      "name": "Makefile",
+      "type": "file",
+      "size": 4197,
+      "lines": 110
+    },
+    {
+      "name": "README.md",
+      "type": "file",
+      "size": 746,
+      "lines": 10
+    },
+    {
+      "name": "cmd",
+      "type": "dir"
+    },
+    {
+      "name": "config",
+      "type": "dir"
+    },
+    {
+      "name": "crypto",
+      "type": "dir"
+    },
+    {
+      "name": "fuzz",
+      "type": "dir"
+    },
+    {
+      "name": "go.mod",
+      "type": "file",
+      "size": 3033,
+      "lines": 67
+    },
+    {
+      "name": "go.sum",
+      "type": "file",
+      "size": 15661,
+      "lines": 166
+    },
+    {
+      "name": "integrationTests",
+      "type": "dir"
+    },
+    {
+      "name": "math",
+      "type": "dir"
+    },
+    {
+      "name": "mock",
+      "type": "dir"
+    },
+    {
+      "name": "mycont",
+      "type": "dir"
+    },
+    {
+      "name": "overview.json",
+      "type": "file",
+      "size": 40643,
+      "lines": 1532
+    },
+    {
+      "name": "overview_architecture.puml",
+      "type": "file",
+      "size": 246,
+      "lines": 7
+    },
+    {
+      "name": "scenarioexec",
+      "type": "dir"
+    },
+    {
+      "name": "scenarios",
+      "type": "dir"
+    },
+    {
+      "name": "test",
+      "type": "dir"
+    },
+    {
+      "name": "vmhost",
+      "type": "dir"
+    },
+    {
+      "name": "vmserver",
+      "type": "dir"
+    },
+    {
+      "name": "wasmer",
+      "type": "dir"
+    }
+  ],
+  "rootFileSnippets": {
+    "LICENSE": [
+      "GNU GENERAL PUBLIC LICENSE",
+      "Version 3, 29 June 2007",
+      "",
+      "Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>",
+      "Everyone is permitted to copy and distribute verbatim copies",
+      "of this license document, but changing it is not allowed.",
+      "",
+      "Preamble",
+      "",
+      "The GNU General Public License is a free, copyleft license for"
+    ],
+    "Makefile": [
+      ".PHONY: test test-short build vmserver clean",
+      "",
+      "VM_VERSION := $(shell git describe --tags --long --dirty --always)",
+      "",
+      "clean:",
+      "go clean -cache -testcache",
+      "",
+      "build:",
+      "go build ./...",
+      ""
+    ],
+    "README.md": [
+      "# mx-chain-vm-v1_2-go",
+      "",
+      "[![](https://img.shields.io/badge/made%20by-MultiversX-blue.svg)](http://multiversx.com/)",
+      "![Build](https://github.com/multiversx/mx-chain-vm-v1_2-go/actions/workflows/build-test.yml/badge.svg?branch=master)",
+      "[![Go Report Card](https://goreportcard.com/badge/multiversx/mx-chain-vm-v1_2-go)](https://goreportcard.com/report/multiversx/mx-chain-vm-v1_2-go)",
+      "[![LoC](https://tokei.rs/b1/github/multiversx/mx-chain-vm-v1_2-go?category=code)](https://github.com/multiversx/mx-chain-vm-v1_2-go)",
+      "[![codecov](https://codecov.io/gh/multiversx/mx-chain-vm-v1_2-go/branch/master/graph/badge.svg?token=MYS5EDASOJ)](https://codecov.io/gh/multiversx/mx-chain-vm-v1_2-go)",
+      "",
+      "WASM-based Virtual Machine for running MultiversX Smart Contracts.",
+      ""
+    ],
+    "go.mod": [
+      "module github.com/multiversx/mx-chain-vm-v1_2-go",
+      "",
+      "go 1.23",
+      "",
+      "require (",
+      "github.com/btcsuite/btcd/btcec/v2 v2.2.0",
+      "github.com/btcsuite/btcd/chaincfg/chainhash v1.0.1",
+      "github.com/gin-gonic/gin v1.9.1",
+      "github.com/gogo/protobuf v1.3.2",
+      "github.com/golang/protobuf v1.5.3"
+    ],
+    "go.sum": [
+      "github.com/BurntSushi/toml v0.3.1/go.mod h1:xHWCNGjB5oqiDr8zfno3MHue2Ht5sIBksp03qcyfWMU=",
+      "github.com/btcsuite/btcd/btcec/v2 v2.2.0 h1:fzn1qaOt32TuLjFlkzYSsBC35Q3KUjT1SwPxiMSCF5k=",
+      "github.com/btcsuite/btcd/btcec/v2 v2.2.0/go.mod h1:U7MHm051Al6XmscBQ0BoNydpOTsFAn707034b5nY8zU=",
+      "github.com/btcsuite/btcd/chaincfg/chainhash v1.0.1 h1:q0rUy8C/TYNBQS1+CGKw68tLOFYSNEs0TFnxxnS9+4U=",
+      "github.com/btcsuite/btcd/chaincfg/chainhash v1.0.1/go.mod h1:7SFka0XMvUgj3hfZtydOrQY2mwhPclbT2snogU7SQQc=",
+      "github.com/bytedance/sonic v1.5.0/go.mod h1:ED5hyg4y6t3/9Ku1R6dU/4KyJ48DZ4jPhfY1O2AihPM=",
+      "github.com/bytedance/sonic v1.9.1 h1:6iJ6NqdoxCDr6mbY8h18oSO+cShGSMRGCEo7F2h0x8s=",
+      "github.com/bytedance/sonic v1.9.1/go.mod h1:i736AoUSYt75HyZLoJW9ERYxcy6eaN6h4BZXU064P/U=",
+      "github.com/chenzhuoyu/base64x v0.0.0-20211019084208-fb5309c8db06/go.mod h1:DH46F32mSOjUmXrMHnKwZdA8wcEefY7UVqBKYGjpdQY=",
+      "github.com/chenzhuoyu/base64x v0.0.0-20221115062448-fe3a3abad311 h1:qSGYFH7+jGhDF8vLC+iwCD4WpbV1EBDSzWkJODFLams="
+    ],
+    "overview.json": [
+      "{",
+      "\"rootFolder\": \"/home/divesh/Desktop/bugfixes/mx-chain-vm-v1_2-go-NewArc\",",
+      "\"analyzedAt\": \"2026-05-14T11:33:26.750Z\",",
+      "\"rootStructure\": [",
+      "{",
+      "\"name\": \".github\",",
+      "\"type\": \"dir\"",
+      "},",
+      "{",
+      "\"name\": \".gitignore\","
+    ],
+    "overview_architecture.puml": [
+      "@startuml",
+      "' Generated by SASVA Maria on 2026-05-14T11:33:27.014Z",
+      "' ERROR: Diagram generation failed",
+      "",
+      "note \"Architecture Diagram Generation Failed\\n\\nError: No chat model configured\\n\\nPlease check the logs for more details.\" as ErrorNote",
+      "",
+      "@enduml"
+    ]
+  },
+  "importantFolders": [
+    {
+      "path": "cmd/test",
+      "category": "tests",
+      "fileCount": 1,
+      "primaryLanguage": "Go"
+    },
+    {
+      "path": "cmd/testgen",
+      "category": "tests",
+      "fileCount": 1,
+      "primaryLanguage": "Go"
+    },
+    {
+      "path": "cmd/vmserver",
+      "category": "backend",
+      "fileCount": 3,
+      "primaryLanguage": "Go"
+    },
+    {
+      "path": "config",
+      "category": "config",
+      "fileCount": 4,
+      "primaryLanguage": "Go"
+    },
+    {
+      "path": "integrationTests",
+      "category": "tests",
+      "fileCount": 3,
+      "primaryLanguage": "Go"
+    },
+    {
+      "path": "scenarios/expression/integrationTests",
+      "category": "tests",
+      "fileCount": 1,
+      "primaryLanguage": "Go"
+    },
+    {
+      "path": "scenarios/json/integrationTests",
+      "category": "tests",
+      "fileCount": 8,
+      "primaryLanguage": "Go"
+    },
+    {
+      "path": "test",
+      "category": "tests",
+      "fileCount": 678,
+      "primaryLanguage": "C"
+    },
+    {
+      "path": "test/adder/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/answer/output",
+      "category": "build",
+      "fileCount": 5
+    },
+    {
+      "path": "test/contracts/async-call-builtin",
+      "category": "frontend",
+      "fileCount": 3,
+      "primaryLanguage": "C"
+    },
+    {
+      "path": "test/contracts/async-call-builtin/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/async-call-child/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/async-call-parent/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/baseOps/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/breakpoint/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/counter/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/deployer/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/erc20/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/exchange/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/exec-dest-ctx-builtin",
+      "category": "frontend",
+      "fileCount": 3,
+      "primaryLanguage": "C"
+    },
+    {
+      "path": "test/contracts/exec-dest-ctx-builtin/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/exec-dest-ctx-by-caller/child/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/exec-dest-ctx-by-caller/parent/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/exec-dest-ctx-child/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/exec-dest-ctx-esdt/basic/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/exec-dest-ctx-parent/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/exec-dest-ctx-recursive/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/exec-dest-ctx-recursive-child/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/exec-dest-ctx-recursive-parent/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/exec-same-ctx-child/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/exec-same-ctx-parent/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/exec-same-ctx-recursive/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/exec-same-ctx-recursive-child/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/exec-same-ctx-recursive-parent/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/exec-same-ctx-simple-child/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/exec-same-ctx-simple-parent/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/exec-sync-ctx-multiple/alpha/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/exec-sync-ctx-multiple/beta/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/exec-sync-ctx-multiple/delta/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/exec-sync-ctx-multiple/gamma/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/init-correct/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/init-simple/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/init-simple-popcnt/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/init-wrong/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/memoryless/output",
+      "category": "build",
+      "fileCount": 2
+    },
+    {
+      "path": "test/contracts/misc/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/num-with-fp/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/promises/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/promises-tracking/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/promises-train/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/signatures/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/contracts/timelocks/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/crowdfunding-esdt/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/delegation/auction-mock/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/delegation/v0_3/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/delegation/v0_3/test",
+      "category": "tests",
+      "fileCount": 49
+    },
+    {
+      "path": "test/delegation/v0_4_genesis/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/delegation/v0_4_genesis/test",
+      "category": "tests",
+      "fileCount": 13
+    },
+    {
+      "path": "test/delegation/v0_5_latest_full",
+      "category": "tests",
+      "fileCount": 36
+    },
+    {
+      "path": "test/delegation/v0_5_latest_full/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/delegation/v0_5_latest_update",
+      "category": "tests",
+      "fileCount": 3
+    },
+    {
+      "path": "test/delegation/v0_5_latest_update/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/dns/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/egld-esdt-swap/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/erc20-rust/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/features/async/async-alice/output",
+      "category": "build",
+      "fileCount": 2
+    },
+    {
+      "path": "test/features/async/async-bob/output",
+      "category": "build",
+      "fileCount": 2
+    },
+    {
+      "path": "test/features/async/forwarder/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/features/async/forwarder-raw/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/features/async/recursive-caller/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/features/async/vault/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/features/basic-features/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/features/basic-features-legacy/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/features/basic-features-no-small-int-api",
+      "category": "backend",
+      "fileCount": 20
+    },
+    {
+      "path": "test/features/basic-features-no-small-int-api/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/features/payable-features/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/multisig/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/multisig/test-contracts",
+      "category": "tests",
+      "fileCount": 2
+    },
+    {
+      "path": "test/ping-pong-egld/output",
+      "category": "build",
+      "fileCount": 1
+    },
+    {
+      "path": "test/scenarios-self-test",
+      "category": "tests",
+      "fileCount": 8
+    },
+    {
+      "path": "vmhost/cryptoapi",
+      "category": "backend",
+      "fileCount": 1,
+      "primaryLanguage": "Go"
+    },
+    {
+      "path": "vmhost/hostCore",
+      "category": "core",
+      "fileCount": 13,
+      "primaryLanguage": "Go"
+    },
+    {
+      "path": "vmhost/hostCore/panictest",
+      "category": "tests",
+      "fileCount": 1,
+      "primaryLanguage": "Go"
+    },
+    {
+      "path": "vmserver",
+      "category": "backend",
+      "fileCount": 22,
+      "primaryLanguage": "Go"
+    },
+    {
+      "path": "vmserver/testdata",
+      "category": "tests",
+      "fileCount": 4
+    }
+  ],
+  "readmeParagraphs": {
+    "root": "# mx-chain-vm-v1_2-go"
+  },
+  "totals": {
+    "numFiles": 916,
+    "numDirs": 246,
+    "totalSizeBytes": 17288887,
+    "totalLinesOfCode": 44577
+  },
+  "fileCategories": {
+    "config": 523,
+    "other": 128,
+    "build": 3,
+    "documentation": 3,
+    "source": 256,
+    "test": 3
+  },
+  "linesOfCodePerLanguage": {
+    "Go": 39906,
+    "C": 2517,
+    "Shell": 18,
+    "Rust": 47,
+    "C/C++": 1912,
+    "C++": 177
+  },
+  "filesPerLanguage": {
+    "Go": 204,
+    "C": 40,
+    "Shell": 1,
+    "Rust": 2,
+    "C/C++": 7,
+    "C++": 2
+  },
+  "projectTypes": [
+    "Go (Modules)"
+  ],
+  "frameworks": [],
+  "entryPoints": [],
+  "ciCdTools": [
+    "GitHub Actions"
+  ],
+  "packageManagers": [
+    "go mod"
+  ],
+  "topLevelDirectories": [
+    {
+      "name": "vmhost",
+      "numFiles": 41,
+      "totalLoc": 17435,
+      "dominantLanguage": "Go"
+    },
+    {
+      "name": "scenarios",
+      "numFiles": 61,
+      "totalLoc": 5350,
+      "dominantLanguage": "Go"
+    },
+    {
+      "name": "mock",
+      "numFiles": 30,
+      "totalLoc": 4575,
+      "dominantLanguage": "Go"
+    },
+    {
+      "name": "fuzz",
+      "numFiles": 20,
+      "totalLoc": 4078,
+      "dominantLanguage": "Go"
+    },
+    {
+      "name": "wasmer",
+      "numFiles": 16,
+      "totalLoc": 3716,
+      "dominantLanguage": "Go"
+    },
+    {
+      "name": "test",
+      "numFiles": 678,
+      "totalLoc": 3068,
+      "dominantLanguage": "C"
+    },
+    {
+      "name": "config",
+      "numFiles": 4,
+      "totalLoc": 1902,
+      "dominantLanguage": "Go"
+    },
+    {
+      "name": "vmserver",
+      "numFiles": 22,
+      "totalLoc": 1357,
+      "dominantLanguage": "Go"
+    },
+    {
+      "name": "scenarioexec",
+      "numFiles": 12,
+      "totalLoc": 1334,
+      "dominantLanguage": "Go"
+    },
+    {
+      "name": "integrationTests",
+      "numFiles": 3,
+      "totalLoc": 764,
+      "dominantLanguage": "Go"
+    },
+    {
+      "name": "cmd",
+      "numFiles": 5,
+      "totalLoc": 598,
+      "dominantLanguage": "Go"
+    },
+    {
+      "name": "crypto",
+      "numFiles": 8,
+      "totalLoc": 256,
+      "dominantLanguage": "Go"
+    },
+    {
+      "name": "math",
+      "numFiles": 3,
+      "totalLoc": 144,
+      "dominantLanguage": "Go"
+    },
+    {
+      "name": "mycont",
+      "numFiles": 1,
+      "totalLoc": 0
+    }
+  ],
+  "detailedDirectories": [
+    {
+      "path": "vmhost",
+      "name": "vmhost",
+      "level": 1,
+      "numFiles": 41,
+      "totalLoc": 17435,
+      "dominantLanguage": "Go",
+      "category": "General",
+      "description": "General module with 41 files (Go)",
+      "subdirectories": [
+        {
+          "path": "vmhost/hostCore",
+          "name": "hostCore",
+          "level": 2,
+          "numFiles": 13,
+          "totalLoc": 6421,
+          "dominantLanguage": "Go",
+          "category": "Core/Business",
+          "description": "Core/Business module with 13 files (Go)",
+          "subdirectories": [
+            {
+              "path": "vmhost/hostCore/panictest",
+              "name": "panictest",
+              "level": 3,
+              "numFiles": 1,
+              "totalLoc": 39,
+              "dominantLanguage": "Go",
+              "category": "Testing",
+              "description": "Testing module with 1 files (Go)",
+              "subdirectories": []
+            }
+          ]
+        },
+        {
+          "path": "vmhost/contexts",
+          "name": "contexts",
+          "level": 2,
+          "numFiles": 17,
+          "totalLoc": 5707,
+          "dominantLanguage": "Go",
+          "category": "General",
+          "description": "General module with 17 files (Go)",
+          "subdirectories": []
+        },
+        {
+          "path": "vmhost/vmhooks",
+          "name": "vmhooks",
+          "level": 2,
+          "numFiles": 3,
+          "totalLoc": 3879,
+          "dominantLanguage": "Go",
+          "category": "General",
+          "description": "General module with 3 files (Go)",
+          "subdirectories": []
+        },
+        {
+          "path": "vmhost/cryptoapi",
+          "name": "cryptoapi",
+          "level": 2,
+          "numFiles": 1,
+          "totalLoc": 326,
+          "dominantLanguage": "Go",
+          "category": "Service",
+          "description": "Service module with 1 files (Go)",
+          "subdirectories": []
+        }
+      ]
+    },
+    {
+      "path": "scenarios",
+      "name": "scenarios",
+      "level": 1,
+      "numFiles": 61,
+      "totalLoc": 5350,
+      "dominantLanguage": "Go",
+      "category": "General",
+      "description": "General module with 61 files (Go)",
+      "subdirectories": [
+        {
+          "path": "scenarios/json",
+          "name": "json",
+          "level": 2,
+          "numFiles": 42,
+          "totalLoc": 3315,
+          "dominantLanguage": "Go",
+          "category": "General",
+          "description": "General module with 42 files (Go)",
+          "subdirectories": [
+            {
+              "path": "scenarios/json/parse",
+              "name": "parse",
+              "level": 3,
+              "numFiles": 18,
+              "totalLoc": 1832,
+              "dominantLanguage": "Go",
+              "category": "General",
+              "description": "General module with 18 files (Go)",
+              "subdirectories": []
+            },
+            {
+              "path": "scenarios/json/write",
+              "name": "write",
+              "level": 3,
+              "numFiles": 6,
+              "totalLoc": 707,
+              "dominantLanguage": "Go",
+              "category": "General",
+              "description": "General module with 6 files (Go)",
+              "subdirectories": []
+            },
+            {
+              "path": "scenarios/json/model",
+              "name": "model",
+              "level": 3,
+              "numFiles": 10,
+              "totalLoc": 695,
+              "dominantLanguage": "Go",
+              "category": "Models/Entities",
+              "description": "Models/Entities module with 10 files (Go)",
+              "subdirectories": []
+            },
+            {
+              "path": "scenarios/json/integrationTests",
+              "name": "integrationTests",
+              "level": 3,
+              "numFiles": 8,
+              "totalLoc": 81,
+              "dominantLanguage": "Go",
+              "category": "Testing",
+              "description": "Testing module with 8 files (Go)",
+              "subdirectories": []
+            }
+          ]
+        },
+        {
+          "path": "scenarios/expression",
+          "name": "expression",
+          "level": 2,
+          "numFiles": 4,
+          "totalLoc": 1078,
+          "dominantLanguage": "Go",
+          "category": "General",
+          "description": "General module with 4 files (Go)",
+          "subdirectories": [
+            {
+              "path": "scenarios/expression/integrationTests",
+              "name": "integrationTests",
+              "level": 3,
+              "numFiles": 1,
+              "totalLoc": 567,
+              "dominantLanguage": "Go",
+              "category": "Testing",
+              "description": "Testing module with 1 files (Go)",
+              "subdirectories": []
+            },
+            {
+              "path": "scenarios/expression/interpreter",
+              "name": "interpreter",
+              "level": 3,
+              "numFiles": 2,
+              "totalLoc": 389,
+              "dominantLanguage": "Go",
+              "category": "General",
+              "description": "General module with 2 files (Go)",
+              "subdirectories": []
+            },
+            {
+              "path": "scenarios/expression/reconstructor",
+              "name": "reconstructor",
+              "level": 3,
+              "numFiles": 1,
+              "totalLoc": 122,
+              "dominantLanguage": "Go",
+              "category": "General",
+              "description": "General module with 1 files (Go)",
+              "subdirectories": []
+            }
+          ]
+        },
+        {
+          "path": "scenarios/orderedjson",
+          "name": "orderedjson",
+          "level": 2,
+          "numFiles": 3,
+          "totalLoc": 397,
+          "dominantLanguage": "Go",
+          "category": "General",
+          "description": "General module with 3 files (Go)",
+          "subdirectories": []
+        },
+        {
+          "path": "scenarios/controller",
+          "name": "controller",
+          "level": 2,
+          "numFiles": 7,
+          "totalLoc": 349,
+          "dominantLanguage": "Go",
+          "category": "Controllers",
+          "description": "Controllers module with 7 files (Go)",
+          "subdirectories": []
+        },
+        {
+          "path": "scenarios/fileresolver",
+          "name": "fileresolver",
+          "level": 2,
+          "numFiles": 2,
+          "totalLoc": 86,
+          "dominantLanguage": "Go",
+          "category": "General",
+          "description": "General module with 2 files (Go)",
+          "subdirectories": []
+        }
+      ]
+    },
+    {
+      "path": "mock",
+      "name": "mock",
+      "level": 1,
+      "numFiles": 30,
+      "totalLoc": 4575,
+      "dominantLanguage": "Go",
+      "category": "General",
+      "description": "General module with 30 files (Go)",
+      "subdirectories": [
+        {
+          "path": "mock/context",
+          "name": "context",
+          "level": 2,
+          "numFiles": 14,
+          "totalLoc": 2791,
+          "dominantLanguage": "Go",
+          "category": "General",
+          "description": "General module with 14 files (Go)",
+          "subdirectories": []
+        },
+        {
+          "path": "mock/world",
+          "name": "world",
+          "level": 2,
+          "numFiles": 15,
+          "totalLoc": 1735,
+          "dominantLanguage": "Go",
+          "category": "General",
+          "description": "General module with 15 files (Go)",
+          "subdirectories": []
+        }
+      ]
+    },
+    {
+      "path": "fuzz",
+      "name": "fuzz",
+      "level": 1,
+      "numFiles": 20,
+      "totalLoc": 4078,
+      "dominantLanguage": "Go",
+      "category": "General",
+      "description": "General module with 20 files (Go)",
+      "subdirectories": [
+        {
+          "path": "fuzz/delegation",
+          "name": "delegation",
+          "level": 2,
+          "numFiles": 18,
+          "totalLoc": 4041,
+          "dominantLanguage": "Go",
+          "category": "General",
+          "description": "General module with 18 files (Go)",
+          "subdirectories": [
+            {
+              "path": "fuzz/delegation/v0.3",
+              "name": "v0.3",
+              "level": 3,
+              "numFiles": 6,
+              "totalLoc": 1363,
+              "dominantLanguage": "Go",
+              "category": "General",
+              "description": "General module with 6 files (Go)",
+              "subdirectories": []
+            },
+            {
+              "path": "fuzz/delegation/v0.5",
+              "name": "v0.5",
+              "level": 3,
+              "numFiles": 6,
+              "totalLoc": 1348,
+              "dominantLanguage": "Go",
+              "category": "General",
+              "description": "General module with 6 files (Go)",
+              "subdirectories": []
+            },
+            {
+              "path": "fuzz/delegation/v0.4",
+              "name": "v0.4",
+              "level": 3,
+              "numFiles": 6,
+              "totalLoc": 1330,
+              "dominantLanguage": "Go",
+              "category": "General",
+              "description": "General module with 6 files (Go)",
+              "subdirectories": []
+            }
+          ]
+        },
+        {
+          "path": "fuzz/util",
+          "name": "util",
+          "level": 2,
+          "numFiles": 1,
+          "totalLoc": 37,
+          "dominantLanguage": "Go",
+          "category": "Tools/Scripts",
+          "description": "Tools/Scripts module with 1 files (Go)",
+          "subdirectories": []
+        }
+      ]
+    },
+    {
+      "path": "test",
+      "name": "test",
+      "level": 1,
+      "numFiles": 678,
+      "totalLoc": 3068,
+      "dominantLanguage": "C",
+      "category": "Testing",
+      "description": "Testing module with 678 files (C)",
+      "subdirectories": [
+        {
+          "path": "test/contracts",
+          "name": "contracts",
+          "level": 2,
+          "numFiles": 142,
+          "totalLoc": 3068,
+          "dominantLanguage": "C",
+          "category": "General",
+          "description": "General module with 142 files (C)",
+          "subdirectories": [
+            {
+              "path": "test/contracts/async-call-parent",
+              "name": "async-call-parent",
+              "level": 3,
+              "numFiles": 3,
+              "totalLoc": 127,
+              "dominantLanguage": "C",
+              "category": "General",
+              "description": "General module with 3 files (C)",
+              "subdirectories": []
+            },
+            {
+              "path": "test/contracts/async-call-child",
+              "name": "async-call-child",
+              "level": 3,
+              "numFiles": 3,
+              "totalLoc": 95,
+              "dominantLanguage": "C",
+              "category": "General",
+              "description": "General module with 3 files (C)",
+              "subdirectories": []
+            },
+            {
+              "path": "test/contracts/baseOps",
+              "name": "baseOps",
+              "level": 3,
+              "numFiles": 3,
+              "totalLoc": 89,
+              "dominantLanguage": "C",
+              "category": "General",
+              "description": "General module with 3 files (C)",
+              "subdirectories": []
+            },
+            {
+              "path": "test/contracts/async-call-builtin",
+              "name": "async-call-builtin",
+              "level": 3,
+              "numFiles": 3,
+              "totalLoc": 23,
+              "dominantLanguage": "C",
+              "category": "Web/UI",
+              "description": "Web/UI module with 3 files (C)",
+              "subdirectories": []
+            },
+            {
+              "path": "test/contracts/answer",
+              "name": "answer",
+              "level": 3,
+              "numFiles": 7,
+              "totalLoc": 6,
+              "dominantLanguage": "C",
+              "category": "General",
+              "description": "General module with 7 files (C)",
+              "subdirectories": []
+            }
+          ]
+        },
+        {
+          "path": "test/delegation",
+          "name": "delegation",
+          "level": 2,
+          "numFiles": 167,
+          "totalLoc": 0,
+          "category": "General",
+          "description": "General module with 167 files",
+          "subdirectories": [
+            {
+              "path": "test/delegation/v0_2",
+              "name": "v0_2",
+              "level": 3,
+              "numFiles": 63,
+              "totalLoc": 0,
+              "category": "General",
+              "description": "General module with 63 files",
+              "subdirectories": []
+            },
+            {
+              "path": "test/delegation/v0_3",
+              "name": "v0_3",
+              "level": 3,
+              "numFiles": 50,
+              "totalLoc": 0,
+              "category": "General",
+              "description": "General module with 50 files",
+              "subdirectories": []
+            },
+            {
+              "path": "test/delegation/v0_5_latest_full",
+              "name": "v0_5_latest_full",
+              "level": 3,
+              "numFiles": 36,
+              "totalLoc": 0,
+              "category": "Testing",
+              "description": "Testing module with 36 files",
+              "subdirectories": []
+            },
+            {
+              "path": "test/delegation/v0_4_genesis",
+              "name": "v0_4_genesis",
+              "level": 3,
+              "numFiles": 14,
+              "totalLoc": 0,
+              "category": "General",
+              "description": "General module with 14 files",
+              "subdirectories": []
+            },
+            {
+              "path": "test/delegation/auction-mock",
+              "name": "auction-mock",
+              "level": 3,
+              "numFiles": 1,
+              "totalLoc": 0,
+              "category": "General",
+              "description": "General module with 1 files",
+              "subdirectories": []
+            }
+          ]
+        },
+        {
+          "path": "test/async",
+          "name": "async",
+          "level": 2,
+          "numFiles": 10,
+          "totalLoc": 0,
+          "category": "General",
+          "description": "General module with 10 files",
+          "subdirectories": []
+        },
+        {
+          "path": "test/crowdfunding-esdt",
+          "name": "crowdfunding-esdt",
+          "level": 2,
+          "numFiles": 7,
+          "totalLoc": 0,
+          "category": "General",
+          "description": "General module with 7 files",
+          "subdirectories": [
+            {
+              "path": "test/crowdfunding-esdt/scenarios",
+              "name": "scenarios",
+              "level": 3,
+              "numFiles": 6,
+              "totalLoc": 0,
+              "category": "General",
+              "description": "General module with 6 files",
+              "subdirectories": []
+            },
+            {
+              "path": "test/crowdfunding-esdt/output",
+              "name": "output",
+              "level": 3,
+              "numFiles": 1,
+              "totalLoc": 0,
+              "category": "General",
+              "description": "General module with 1 files",
+              "subdirectories": []
+            }
+          ]
+        },
+        {
+          "path": "test/adder",
+          "name": "adder",
+          "level": 2,
+          "numFiles": 2,
+          "totalLoc": 0,
+          "category": "General",
+          "description": "General module with 2 files",
+          "subdirectories": [
+            {
+              "path": "test/adder/output",
+              "name": "output",
+              "level": 3,
+              "numFiles": 1,
+              "totalLoc": 0,
+              "category": "General",
+              "description": "General module with 1 files",
+              "subdirectories": []
+            },
+            {
+              "path": "test/adder/scenarios",
+              "name": "scenarios",
+              "level": 3,
+              "numFiles": 1,
+              "totalLoc": 0,
+              "category": "General",
+              "description": "General module with 1 files",
+              "subdirectories": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "wasmer",
+      "name": "wasmer",
+      "level": 1,
+      "numFiles": 16,
+      "totalLoc": 3716,
+      "dominantLanguage": "Go",
+      "category": "General",
+      "description": "General module with 16 files (Go)",
+      "subdirectories": []
+    },
+    {
+      "path": "config",
+      "name": "config",
+      "level": 1,
+      "numFiles": 4,
+      "totalLoc": 1902,
+      "dominantLanguage": "Go",
+      "category": "Configuration",
+      "description": "Configuration module with 4 files (Go)",
+      "subdirectories": []
+    },
+    {
+      "path": "vmserver",
+      "name": "vmserver",
+      "level": 1,
+      "numFiles": 22,
+      "totalLoc": 1357,
+      "dominantLanguage": "Go",
+      "category": "General",
+      "description": "General module with 22 files (Go)",
+      "subdirectories": [
+        {
+          "path": "vmserver/testdata",
+          "name": "testdata",
+          "level": 2,
+          "numFiles": 4,
+          "totalLoc": 0,
+          "category": "Data",
+          "description": "Data module with 4 files",
+          "subdirectories": [
+            {
+              "path": "vmserver/testdata/db",
+              "name": "db",
+              "level": 3,
+              "numFiles": 4,
+              "totalLoc": 0,
+              "category": "General",
+              "description": "General module with 4 files",
+              "subdirectories": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "scenarioexec",
+      "name": "scenarioexec",
+      "level": 1,
+      "numFiles": 12,
+      "totalLoc": 1334,
+      "dominantLanguage": "Go",
+      "category": "General",
+      "description": "General module with 12 files (Go)",
+      "subdirectories": [
+        {
+          "path": "scenarioexec/gasSchedules",
+          "name": "gasSchedules",
+          "level": 2,
+          "numFiles": 3,
+          "totalLoc": 0,
+          "category": "General",
+          "description": "General module with 3 files",
+          "subdirectories": []
+        }
+      ]
+    },
+    {
+      "path": "integrationTests",
+      "name": "integrationTests",
+      "level": 1,
+      "numFiles": 3,
+      "totalLoc": 764,
+      "dominantLanguage": "Go",
+      "category": "Testing",
+      "description": "Testing module with 3 files (Go)",
+      "subdirectories": [
+        {
+          "path": "integrationTests/features",
+          "name": "features",
+          "level": 2,
+          "numFiles": 2,
+          "totalLoc": 547,
+          "dominantLanguage": "Go",
+          "category": "General",
+          "description": "General module with 2 files (Go)",
+          "subdirectories": []
+        },
+        {
+          "path": "integrationTests/json",
+          "name": "json",
+          "level": 2,
+          "numFiles": 1,
+          "totalLoc": 217,
+          "dominantLanguage": "Go",
+          "category": "General",
+          "description": "General module with 1 files (Go)",
+          "subdirectories": []
+        }
+      ]
+    },
+    {
+      "path": "cmd",
+      "name": "cmd",
+      "level": 1,
+      "numFiles": 5,
+      "totalLoc": 598,
+      "dominantLanguage": "Go",
+      "category": "General",
+      "description": "General module with 5 files (Go)",
+      "subdirectories": [
+        {
+          "path": "cmd/vmserver",
+          "name": "vmserver",
+          "level": 2,
+          "numFiles": 3,
+          "totalLoc": 375,
+          "dominantLanguage": "Go",
+          "category": "General",
+          "description": "General module with 3 files (Go)",
+          "subdirectories": []
+        },
+        {
+          "path": "cmd/testgen",
+          "name": "testgen",
+          "level": 2,
+          "numFiles": 1,
+          "totalLoc": 138,
+          "dominantLanguage": "Go",
+          "category": "Testing",
+          "description": "Testing module with 1 files (Go)",
+          "subdirectories": [
+            {
+              "path": "cmd/testgen/dns",
+              "name": "dns",
+              "level": 3,
+              "numFiles": 1,
+              "totalLoc": 138,
+              "dominantLanguage": "Go",
+              "category": "General",
+              "description": "General module with 1 files (Go)",
+              "subdirectories": []
+            }
+          ]
+        },
+        {
+          "path": "cmd/test",
+          "name": "test",
+          "level": 2,
+          "numFiles": 1,
+          "totalLoc": 85,
+          "dominantLanguage": "Go",
+          "category": "Testing",
+          "description": "Testing module with 1 files (Go)",
+          "subdirectories": []
+        }
+      ]
+    },
+    {
+      "path": "crypto",
+      "name": "crypto",
+      "level": 1,
+      "numFiles": 8,
+      "totalLoc": 256,
+      "dominantLanguage": "Go",
+      "category": "General",
+      "description": "General module with 8 files (Go)",
+      "subdirectories": [
+        {
+          "path": "crypto/signing",
+          "name": "signing",
+          "level": 2,
+          "numFiles": 5,
+          "totalLoc": 145,
+          "dominantLanguage": "Go",
+          "category": "General",
+          "description": "General module with 5 files (Go)",
+          "subdirectories": [
+            {
+              "path": "crypto/signing/bls",
+              "name": "bls",
+              "level": 3,
+              "numFiles": 2,
+              "totalLoc": 68,
+              "dominantLanguage": "Go",
+              "category": "General",
+              "description": "General module with 2 files (Go)",
+              "subdirectories": []
+            },
+            {
+              "path": "crypto/signing/secp256k1",
+              "name": "secp256k1",
+              "level": 3,
+              "numFiles": 1,
+              "totalLoc": 37,
+              "dominantLanguage": "Go",
+              "category": "General",
+              "description": "General module with 1 files (Go)",
+              "subdirectories": []
+            },
+            {
+              "path": "crypto/signing/ed25519",
+              "name": "ed25519",
+              "level": 3,
+              "numFiles": 1,
+              "totalLoc": 28,
+              "dominantLanguage": "Go",
+              "category": "General",
+              "description": "General module with 1 files (Go)",
+              "subdirectories": []
+            }
+          ]
+        },
+        {
+          "path": "crypto/hashing",
+          "name": "hashing",
+          "level": 2,
+          "numFiles": 1,
+          "totalLoc": 53,
+          "dominantLanguage": "Go",
+          "category": "General",
+          "description": "General module with 1 files (Go)",
+          "subdirectories": []
+        },
+        {
+          "path": "crypto/factory",
+          "name": "factory",
+          "level": 2,
+          "numFiles": 1,
+          "totalLoc": 25,
+          "dominantLanguage": "Go",
+          "category": "General",
+          "description": "General module with 1 files (Go)",
+          "subdirectories": []
+        }
+      ]
+    },
+    {
+      "path": "math",
+      "name": "math",
+      "level": 1,
+      "numFiles": 3,
+      "totalLoc": 144,
+      "dominantLanguage": "Go",
+      "category": "General",
+      "description": "General module with 3 files (Go)",
+      "subdirectories": []
+    },
+    {
+      "path": "mycont",
+      "name": "mycont",
+      "level": 1,
+      "numFiles": 1,
+      "totalLoc": 0,
+      "category": "General",
+      "description": "General module with 1 files",
+      "subdirectories": []
+    }
+  ],
+  "architecturalInsights": {
+    "coreApplications": [],
+    "entryPointDetails": [],
+    "serviceArchitecture": {
+      "microservices": [],
+      "monoliths": [],
+      "libraries": []
+    },
+    "layeredArchitecture": {
+      "presentation": [],
+      "business": [],
+      "data": [],
+      "infrastructure": []
+    }
+  },
+  "largeFiles": [
+    {
+      "path": "wasmer/libwasmer_linux_amd64.so",
+      "sizeMb": 6.68
+    },
+    {
+      "path": "wasmer/libwasmer_darwin_amd64.dylib",
+      "sizeMb": 2.83
+    },
+    {
+      "path": "wasmer/libwasmer_linux_arm64_shim.so",
+      "sizeMb": 1.32
+    }
+  ],
+  "dependencies": {
+    "production": [],
+    "development": [],
+    "total": 0
+  },
+  "complexity": {
+    "averageFileSize": 48.664847161572055,
+    "maxFileSize": 70044.8768,
+    "nestedDepth": 0,
+    "estimatedComplexity": "high"
+  },
+  "gitRepo": {
+    "firstCommitDate": "2026-05-12",
+    "totalCommits": 1,
+    "numContributors": 0,
+    "currentBranch": "main",
+    "remoteUrls": [
+      "https://github.com/Div733/mx-chain-vm-v1_2-go.git"
+    ]
+  },
+  "license": "MIT"
+}
